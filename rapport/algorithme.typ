@@ -53,7 +53,8 @@ Commande : `python -m scheduling.benchmark` (depuis `backend/`).
   [`random@1` \ (référence)], [Heure et salle tirées au hasard pour chaque séance, sans aucune contrainte. Sert de plancher à battre.], [$O(n)$], [Presque jamais valide.],
   [`greedy@1`], [Séances les plus contraintes d'abord (moins de salles possibles, puis plus de conflits, puis plus longues) ; chacune prend le premier créneau libre de la semaine et la plus petite salle qui convient ; aucun retour arrière.], [$O(n log n)$ pour le tri, puis $O(n dot S dot (R + n))$ au pire ($S$ débuts possibles, $R$ salles)], [Ne revient jamais sur un choix : peut laisser des séances non placées alors qu'une solution existe. Remplit le début de semaine en premier.],
   [`dsatur@1`], [Coloration de graphe DSatur adaptée : la séance qui a le *moins de placements encore possibles* (créneau + salle libre) passe en premier, et ce classement est *recalculé après chaque placement*. Elle prend ensuite le premier créneau libre, comme le glouton : seule la règle d'ordre change.], [$O(n^2 dot S dot (R + n))$ au pire, soit environ $n$ fois le glouton], [Plus lent (≈ 100 fois sur 34 séances). Remplit toujours le début de semaine en premier.],
-  [`annealing@1` \ _à venir_], [Recuit simulé à partir de la solution DSatur, pour réduire les trous et le déséquilibre.], [$O("itérations" times "coût d'un mouvement")$], [—],
+  [`annealing@1` \ _à venir_], [Recuit simulé à partir de la solution DSatur : fait évoluer *une* solution par petits déplacements, en acceptant parfois une moins bonne pour sortir des minimums locaux. Vise les trous et le déséquilibre.], [$O("itérations" times "coût d'un mouvement")$], [—],
+  [`genetic@1` \ _à venir_], [Algorithme génétique : fait évoluer une *population* de solutions par sélection, croisement et mutation. Comparé au recuit à budget de temps égal (demande de l'enseignant).], [$O("générations" times "taille de population" times "coût d'une évaluation")$], [—],
 )
 
 == Exemple : le glouton sur la petite instance
@@ -100,5 +101,6 @@ Les jeux de données de tailles croissantes viendront du générateur.
 = Questions ouvertes
 
 - Le poids de l'équilibre (8,4 points pour le glouton sur `tiny`) risque d'écraser celui des trous sur de petites semaines : à revoir avec les résultats sur les grandes instances.
+- Recuit simulé contre algorithme génétique : une solution améliorée pas à pas, ou une population qui explore plus largement mais coûte plus cher par itération ? Difficulté propre au génétique : croiser deux emplois du temps sans créer de conflits. Comparaison à budget de temps égal, sur plusieurs graines.
 - Glouton et DSatur entassent les cours en début de semaine. Choisir le créneau le moins chargé plutôt que le premier corrigerait-il le déséquilibre ? Ce serait `greedy@2` et `dsatur@2`.
 - Écart avec le plan initial : DSatur devait attribuer les salles après coup, créneau par créneau. Avec des cours de 1 h et 1 h 30 qui se chevauchent partiellement, la salle est choisie en même temps que le créneau.
