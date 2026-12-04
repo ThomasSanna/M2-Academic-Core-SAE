@@ -27,7 +27,7 @@ python journal/stats.py                   # agrégation du journal et des traile
 ```
 
 - Pour ajouter une dépendance Python : l'ajouter dans `backend/requirements.txt` (`requirements-dev.txt` pour un outil de test), puis `docker compose up --build`.
-- Pas encore de CI. Cible : GitHub Actions (pytest, couverture, mutmut, radon).
+- Pas encore de CI. Cible : GitHub Actions (pytest, couverture, radon, SonarQube Cloud).
 
 ## Stack
 
@@ -105,6 +105,6 @@ FastAPI + PostgreSQL 16 (driver psycopg), SQLAlchemy 2.x, migrations Alembic, py
 ## Équipe
 
 - DFS : Clément (référent API), Simon, Thibaut. Auth, API, front.
-- DE : Daniel (référent Data), Thomas. BDD, import CSV, génération des emplois du temps, générateur de jeux de données (sert aussi au benchmark M9).
+- DE : Daniel (référent Data), Thomas. BDD, import CSV, génération des emplois du temps, générateur de jeux de données (sert aussi au benchmark des algorithmes).
 
 Un référent coordonne, mais il n'est pas le seul à toucher à son domaine. Les validations du changelog se font entre ces personnes.
