@@ -39,9 +39,10 @@ Algorithmes (`backend/scheduling/`, Python pur) :
 - [x] Évaluateur commun : contraintes dures par type, séances non placées, score souple (#17).
 - [x] Banc de comparaison : interface commune, `random@1` comme référence, résultats en CSV (#17).
 - [x] V1 glouton `greedy@1` (#23).
-- [ ] V2 coloration de graphe `dsatur@1`.
+- [x] V2 coloration de graphe `dsatur@1`, instance `tight`, onglets de comparaison dans la vue HTML (#30).
 - [ ] V3 recuit simulé `annealing@1`.
-- [ ] Piste : `greedy@2`, créneau le moins chargé plutôt que le premier (corrige le déséquilibre de la V1).
+- [ ] V4 algorithme génétique `genetic@1` (demandé par l'enseignant au point du 2026-11-13), à comparer au recuit : même budget de temps, plusieurs graines, même solution de départ (DSatur).
+- [ ] Piste : `greedy@2` et `dsatur@2`, créneau le moins chargé plutôt que le premier (corrige l'entassement en début de semaine).
 - [ ] Benchmark M9 sur les instances générées : qualité et temps selon la taille.
 - Questions restantes :
   - Examens, rattrapages, changements en cours de semestre : générés ou saisis à la main ?
