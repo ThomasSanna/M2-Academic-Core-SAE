@@ -27,7 +27,7 @@ python journal/stats.py                   # agrégation du journal et des traile
 ```
 
 - Pour ajouter une dépendance Python : l'ajouter dans `backend/requirements.txt` (`requirements-dev.txt` pour un outil de test), puis `docker compose up --build`.
-- Pas encore de CI. Cible : GitHub Actions (pytest, couverture, radon, SonarQube).
+- Pas encore de CI. Cible : GitHub Actions (pytest, couverture, radon, SonarQube Cloud).
 
 ## Stack
 

@@ -60,7 +60,7 @@ Algorithmes (`backend/scheduling/`, Python pur) :
 
 ## Qualité, CI, déploiement
 
-- [ ] CI GitHub Actions : pytest et couverture, radon, SonarQube (voir `metriques.md`), bandit, pip-audit.
+- [ ] CI GitHub Actions : pytest et couverture, radon, SonarQube Cloud (voir `metriques.md`), bandit, pip-audit.
 - [ ] SonarCloud : dette, duplication, code IA comparé au code manuel.
 - [ ] Déploiement (CD sur push `main`) :
   - [x] Secrets du dépôt : `GHCR_USERNAME`, `GHCR_PAT`, `SERVER_IP`, `SERVER_USER`, `SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS`. Testés le 2026-11-05 par un workflow temporaire (connexion ghcr et SSH en vérification stricte).

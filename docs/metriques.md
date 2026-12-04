@@ -57,7 +57,7 @@ Métriques retenues pour comparer l'approche agentique (groupe 3) et l'approche 
 
 La dette technique fait référence aux coûts futurs de révision ou de maintenance résultant de la priorité donnée à la vitesse et aux raccourcis plutôt qu'à la qualité du code dans le développement de logiciels, la dette s'accumulant au fil du temps et nécessitant des ressources pour être remboursée. La dette s'accumule au fil du temps et nécessite des ressources pour être remboursée. Il est essentiel pour l'équipe de développement d'aborder et de minimiser cette dette dès le début d'un projet afin de maintenir l'efficacité et le succès à long terme.
 
-Pour la calculer, nous allons utiliser **la méthode SQALE (Software Quality Assessment based on Lifecycle Expectations) avec SonarQube**, méthode approuvée dans l'ensemble de la communauté informatique. C'est une méthode de référence pour quantifier la dette technique en estimant le temps de remédiation des défauts de qualité (fiabilité, sécurité, maintenabilité).
+Pour la calculer, nous allons utiliser **la méthode SQALE (Software Quality Assessment based on Lifecycle Expectations) avec SonarQube Cloud**, méthode approuvée dans l'ensemble de la communauté informatique. C'est une méthode de référence pour quantifier la dette technique en estimant le temps de remédiation des défauts de qualité (fiabilité, sécurité, maintenabilité).
 
 Cependant la méthode SQALE ne mesure pas la dette liée à l'architecture ou au design.
 
@@ -70,7 +70,9 @@ En dehors de l'indice SQALE mais lisible dans SonarQube :
 - **Duplication de code** : SonarQube mesure la duplication à plusieurs niveaux pour évaluer le risque de maintenance et la qualité de la conception.
 - **Compréhensibilité ; lisibilité/nommage/commentaires via SonarQube** : SonarQube fournit des règles et des métriques de maintenabilité (complexité cognitive, duplication, densité de commentaires) qui alimentent l'évaluation de la compréhensibilité.
 
-Lien vers SonarQube : https://www.sonarsource.com/products/sonarqube/
+Outil retenu : SonarQube Cloud, lancé par GitHub Actions. Le dépôt étant public, il est gratuit et analyse chaque PR, ce qui permet de suivre la dette PR par PR. SonarQube for IDE ne calcule pas les métriques SQALE.
+
+Lien vers SonarQube Cloud : https://www.sonarsource.com/products/sonarqube/cloud/
 
 **Sources :**
 
